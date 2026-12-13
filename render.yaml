@@ -1,0 +1,32 @@
+# Blueprint Render (optionnel) : New → Blueprint. Les valeurs "sync: false" vous seront demandées.
+services:
+  - type: web
+    name: medcare-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ROOM_SECRET
+        generateValue: true
+      - key: VIDEO_BASE_URL
+        value: https://meet.jit.si
+      - key: TZ_OFFSET_MIN
+        value: 60
